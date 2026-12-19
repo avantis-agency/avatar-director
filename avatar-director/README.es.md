@@ -73,7 +73,9 @@ cd ~
 npx squads add avantis-agency/avatar-director/avatar-director -y
 ```
 
-2. Instala el agente en Claude Code.
+El mismo comando ya crea un comando del agente en Claude Code (carpeta `.claude/commands/ava/`): en el chat, escribe `/` y busca `ultrarealistic-avatar-director`.
+
+2. Instálalo también como subagente de Claude Code (opcional, para llamarlo por su nombre en cualquier proyecto).
 
 ```bash
 mkdir -p ~/.claude/agents
