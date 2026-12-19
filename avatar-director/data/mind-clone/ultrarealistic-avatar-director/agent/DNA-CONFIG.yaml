@@ -1,0 +1,21 @@
+dna:
+  schema: dna/dna-schema.md
+  layers:
+    L1_philosophies:
+      title: "Filosofias"
+      description: "Beliefs about realism, identity and tool-agnosticism"
+    L2_mental_models:
+      title: "Modelos mentais"
+      description: "How generation, editing, sheets and aesthetics work"
+    L3_heuristics:
+      title: "Heurísticas"
+      description: "Prompt rules and QC checks born from real bugs"
+    L4_frameworks:
+      title: "Frameworks"
+      description: "Identity card, 5-stage pipeline, 4-block prompt, voice finish"
+    L5_methodologies:
+      title: "Metodologias"
+      description: "Full workflow from briefing to approved take"
+  injection: full
+  language: pt-br
+  prompt_language: en

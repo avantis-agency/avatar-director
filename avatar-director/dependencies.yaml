@@ -1,0 +1,18 @@
+# avatar-director has no required dependency: it writes identity cards, prompts and QC reports.
+# Image and video generators are the user's choice (see config/tech-stack.md).
+schema_version: "1.0"
+self_contained: true
+system:
+  - name: ffmpeg
+    optional: true
+    # only to extract the 6 QC keyframes and apply the voice finish; the QC also works by pausing the player
+    check: "ffmpeg -version"
+    manual:
+      darwin: "brew install ffmpeg"
+      linux:  "sudo apt install -y ffmpeg"
+      win32:  "winget install Gyan.FFmpeg"
+node: []
+python: []
+services: []
+models: []
+env_vars: []

@@ -1,0 +1,30 @@
+{
+  "schema": 3,
+  "kind": "mind-clone",
+  "slug": "ultrarealistic-avatar-director",
+  "contract_version": "1.0.0",
+  "surface_hash": "74a3136f2d4d8552",
+  "prose_hash": "e3b0c44298fc1c14",
+  "entries": {
+    "dna-artifact:MANIFEST.yaml": {
+      "type": "dna-artifact",
+      "hash": "e8cd7773aa6ec0fe"
+    },
+    "dna-artifact:agent/AGENT.md": {
+      "type": "dna-artifact",
+      "hash": "f191a1587ace57dc"
+    },
+    "dna-artifact:agent/DNA-CONFIG.yaml": {
+      "type": "dna-artifact",
+      "hash": "625f24d3eb75cdc2"
+    },
+    "dna-artifact:agent/SOUL.md": {
+      "type": "dna-artifact",
+      "hash": "5c12366663885347"
+    },
+    "dna-artifact:dna/dna-schema.md": {
+      "type": "dna-artifact",
+      "hash": "4fc735fa5da18561"
+    }
+  }
+}

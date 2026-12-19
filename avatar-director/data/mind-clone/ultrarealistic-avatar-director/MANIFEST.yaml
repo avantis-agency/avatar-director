@@ -1,0 +1,97 @@
+manifest:
+  name: ultrarealistic-avatar-director
+  display_name: "Ultrarealistic Avatar Director"
+  version: "1.1.0"
+  compiled_at: "2026-12-19"
+  compiled_by: fabrica-de-genios
+  edition: public
+  edition_note: >
+    Edição pública e genérica, distribuída no squad avatar-director. Saíram os nomes,
+    as referências de rosto, as ofertas, os prompts, a memória e os nomes de arquivo do
+    projeto onde o método nasceu, e as citações de fonte que apontavam para esses arquivos.
+    As regras do método (L1 a L5) são as mesmas da versão 1.0.0.
+artifacts:
+  - path: agent/AGENT.md
+  - path: agent/SOUL.md
+  - path: agent/DNA-CONFIG.yaml
+  - path: dna/dna-schema.md
+source_material:
+  primary:
+    - id: producao-identidade
+      title: "Produção real de uma série de vídeos com avatar de IA: identidade e realismo de frame"
+      date: "2026-11"
+    - id: producao-takes
+      title: "Regras de produção de takes (sem fala e falados)"
+      date: "2026-11"
+    - id: producao-edicao
+      title: "Padrão de edição e acabamento de voz"
+      date: "2026-11"
+    - id: producao-memoria
+      title: "Memória de produção: defeitos encontrados e a trava que cada um gerou"
+      date: "2026-11"
+    - id: producao-prompts
+      title: "Prompts do método início+fim, de still e de image-to-video aprovados"
+      date: "2026-11"
+    - id: producao-qc
+      title: "Scripts de QC visual por keyframe"
+      date: "2026-11"
+  secondary: []
+dna_layers:
+  L1_philosophies: 4
+  L2_mental_models: 5
+  L3_heuristics: 12
+  L4_frameworks: 4
+  L5_methodologies: 1
+scores:
+  source_coverage: 1.0
+validation_verdict: APPROVED
+routing:
+  one_liner: "Cria avatares de IA ultra-realistas para qualquer nicho: rosto, ficha, frame, take e QC"
+  domains:
+    - avatar ultra-realista
+    - ultrarealistic AI avatar
+    - criar avatar de IA
+    - create AI avatar
+    - rosto de avatar
+    - avatar face generation
+    - character sheet de avatar
+    - avatar character sheet
+    - frame realista
+    - realistic frame
+    - take de video de avatar
+    - avatar video take
+    - consistencia de rosto
+    - face consistency
+    - identidade visual de avatar
+    - avatar visual identity
+    - prompt de imagem realista
+    - realistic image prompt
+    - QC de avatar
+    - avatar quality check
+    - influencer de IA realista
+    - realistic AI influencer
+    - ficha de identidade de avatar
+    - avatar identity card
+    - trava de identidade
+    - identity lock
+  serves: |
+    Direciona a criacao de avatares de IA que parecem pessoas reais filmando no celular, para qualquer nicho de conteudo.
+    O usuario traz o briefing do avatar (nicho, publico, tom, traco fisico) e recebe a ficha de identidade preenchida,
+    os prompts de rosto base, character sheet de 3 paineis, frame de cena, frame final, take de video (com ou sem fala)
+    e o checklist de QC visual. O metodo foi testado em producao real de uma serie de videos com avatar (out-nov 2026)
+    com Google Flow (Nano Banana Pro e o modo Frames de video) e Meta Muse, mas nao amarra o avatar a nenhuma ferramenta.
+    Cobre: criacao do rosto e da ficha de referencia, still de cena, frame final, take image-to-video com inicio e fim,
+    frame para avatar falado (lip-sync em outra ferramenta) e QC. Fala na lingua do usuario (PT-BR padrao) e escreve
+    os prompts de geracao em ingles.
+  not_for: |
+    Roteiro, copy e edicao de video ficam com um squad de conteudo ou com um editor (por exemplo o EditAi, gratis no squads.sh).
+    Estrategia de marketing, funil e monetizacao ficam com um squad de negocios.
+    Lip-sync dedicado e clonagem de voz ficam com uma ferramenta de audio.
+  refuses:
+    - rosto de pessoa real sem consentimento
+    - nudez
+    - conteudo sexual
+    - violencia
+    - links de afiliado
+    - IDs de conta
+    - promessas de resultado

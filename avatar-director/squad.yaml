@@ -1,0 +1,315 @@
+name: avatar-director
+version: "1.0.0"
+protocol: "6.0"
+description: >
+  Avatar Director, grátis. O mind-clone Ultrarealistic Avatar Director em forma de squad: cria avatares de IA
+  ultra-realistas para qualquer nicho, que parecem gente filmando no celular. Você traz o nicho, o público e o tom;
+  ele devolve a ficha de identidade, o prompt do rosto base, o sheet de 3 painéis, o still de cena em 4 blocos,
+  o frame final para o método início+fim, o prompt do take (sem fala ou falado, com acabamento de voz), a série
+  com troca de roupa e o QC em 6 keyframes. Funciona com qualquer gerador de imagem e vídeo (Nano Banana Pro,
+  Veo 3.1, Kling, Meta Muse e outros). Instale com npx squads add avantis-agency/avatar-director/avatar-director -y
+author: christopher.techuser
+license: MIT
+slashPrefix: ava
+# squads.sh / AIOS manifest block (additive). Nirvana reads protocol, capabilities and
+# runtime_requirements; squads.sh reads aios. config/, templates/, checklists/, examples/
+# and data/ exist for both but are not listed under components, which Nirvana keeps to
+# agents, tasks and workflows.
+aios:
+  minVersion: "2.1.0"
+  type: squad
+tags:
+  - ai-avatar
+  - ai-influencer
+  - avatar-ia
+  - character-consistency
+  - image-prompt
+  - video-prompt
+  - nano-banana
+  - veo
+  - ugc
+  - mind-clone
+  - pt-br
+components:
+  agents:
+    - ultrarealistic-avatar-director.md
+  tasks:
+    - fill-identity-card.md
+    - write-base-face-prompt.md
+    - write-reference-sheet-prompt.md
+    - write-scene-still-prompt.md
+    - write-closing-frame-prompt.md
+    - write-video-take-prompt.md
+    - run-avatar-visual-qc.md
+    - write-wardrobe-series-prompt.md
+  workflows:
+    - create-avatar
+    - produce-avatar-take
+    - avatar-series
+runtime_requirements:
+  policy: active
+  minimum:
+    - { runtime: claude-code, version: ">=1.0.0" }
+  compatible:
+    - { runtime: codex, version: ">=0.20.0" }
+    - { runtime: gemini-cli, version: ">=0.4.0" }
+  incompatible: []
+
+features_required:
+  - file_write
+  - max_turns
+  - handoff_artifacts
+features_optional:
+  - web_search
+
+output:
+  base_dir: default
+
+capabilities:
+  - id: content.ai_avatar.create
+    description: >
+      Creates a new ultra-realistic AI avatar for any niche from a short briefing (niche, audience, tone, any physical
+      trait): fills the identity card (phenotype, apparent age, skin, eyes, hair, unique marks and fixed accessories
+      described by side of the frame, never-change rules, color lock in words), writes the English identity-lock block,
+      the base-face prompt with a negative list against beautification and studio light, the rule to pick one of four
+      variations as ref-v1, the 3-panel reference sheet prompt on #808080 grey (3/4 close-up at 60%, full body front,
+      full body back with the face hidden), and checks the sheet with the 6-point visual QC. Tool-agnostic: works with
+      any image generator that takes a reference image (Nano Banana Pro and others).
+    domains: [content, image, social_media]
+    invoke:
+      type: workflow
+      ref: workflows/create-avatar
+    examples:
+      - crie um avatar de IA realista para o meu nicho de finanças
+      - create a realistic AI influencer avatar for a fitness page
+      - quero uma ficha de identidade e o rosto base de um avatar
+    produces: [avatar-identity-card, image-prompt, avatar-reference-sheet]
+    keywords:
+      - ai avatar
+      - avatar de IA
+      - avatar de ia
+      - ultra-realistic avatar
+      - avatar ultra-realista
+      - avatar ultra realista
+      - realistic AI influencer
+      - influencer de IA realista
+      - influenciador de ia
+      - character sheet
+      - ficha de personagem
+      - identity card
+      - ficha de identidade
+      - face reference
+      - rosto de referência
+      - rosto de referencia
+    example_briefs:
+      - "I need a realistic AI avatar for my skincare page that looks like a real person filming on a phone"
+      - "quero criar um avatar de IA que pareça gente de verdade para o meu perfil de receitas"
+      - "criar o rosto e a ficha de uma influencer de IA para o nicho de maternidade"
+    not_for:
+      - roteiro de vídeo
+      - video script
+      - edição de vídeo
+      - video editing
+      - rosto de pessoa real
+      - real person face
+    outputs:
+      - name: identity_card
+        type: markdown
+        format: markdown
+        description: "ficha-<avatar>.md with sections (a) to (f) and the English identity lock"
+      - name: face_and_sheet_prompts
+        type: markdown
+        format: markdown
+        description: "prompts-<avatar>-rosto.md and prompts-<avatar>-sheet.md, ready to paste"
+    acceptance:
+      - id: ava_card_complete
+        description: the identity card fills sections (a) to (f) with no template placeholder left, and every asymmetric mark names its side of the frame
+        blocking: true
+      - id: ava_identity_lock
+        description: the identity lock is in English, contains "Do not beautify, slim or change the face in any way." and a color lock in words, and is copied unchanged into every prompt
+        blocking: true
+      - id: ava_negative_list
+        description: the base-face prompt excludes beauty filter, airbrushed skin, studio lighting, ring light, bokeh and HDR
+        blocking: true
+      - id: ava_sheet_three_panels
+        description: the sheet prompt asks for exactly 3 panels on a #808080 background with a single face attachment
+        blocking: true
+      - id: ava_no_real_person
+        description: no prompt targets a real identifiable person without documented consent
+        blocking: true
+    fidelity:
+      status: experimental
+      threshold: 0.85
+    score_boost: 1.0
+    model_hint: sonnet
+
+  - id: content.ai_avatar_take.produce
+    description: >
+      Produces the prompts for one video take of an approved AI avatar: the empty location plate, the scene still in four
+      blocks (identity, scene, realism, closing) with a single face attachment, light with a visible source, the filming
+      phone out of frame and 18% calm space at the top; the closing frame for the start+end method (still plus face
+      reference, eyes open, marks sharp, objects unchanged); the image-to-video prompt, silent (8-10 s, start and end
+      frames) or spoken (one line per clip starting on the first frame at full volume, no background sound, no music);
+      the post steps and voice finish for spoken takes; and the 6-keyframe QC with a cut-before-the-bug verdict.
+    domains: [content, video, image]
+    invoke:
+      type: workflow
+      ref: workflows/produce-avatar-take
+    examples:
+      - escreva o prompt de um take do meu avatar falando para a câmera
+      - write the start and end frame prompts for my avatar in a kitchen scene
+      - meu avatar troca de rosto no meio do vídeo, refaça o take
+    produces: [image-prompt, video-prompt, avatar-qc-report]
+    keywords:
+      - avatar video
+      - vídeo de avatar
+      - video de avatar
+      - talking avatar
+      - avatar falando
+      - image to video
+      - imagem para vídeo
+      - imagem para video
+      - start and end frame
+      - frame inicial e final
+      - first and last frame
+      - face consistency
+      - consistência de rosto
+      - consistencia de rosto
+    example_briefs:
+      - "my AI avatar's face changes halfway through the video, help me fix the take"
+      - "preciso do prompt do frame e do vídeo do meu avatar falando uma frase na cozinha"
+      - "escrever o prompt do take sem fala com início e fim para o Veo"
+    not_for:
+      - roteiro de vídeo
+      - video script
+      - lip-sync dedicado
+      - voice cloning
+      - clonagem de voz
+    outputs:
+      - name: take_prompts
+        type: markdown
+        format: markdown
+        description: "prompts-<avatar>-still-<cena>.md, prompts-<avatar>-frame-final-<cena>.md and prompts-<avatar>-take-<cena>.md"
+      - name: qc_report
+        type: markdown
+        format: markdown
+        description: "qc-<take>.md with the 6x6 table and the verdict"
+    acceptance:
+      - id: ava_four_blocks
+        description: the still prompt has the four blocks in order (identity, scene, realism, closing) and declares a single face attachment
+        blocking: true
+      - id: ava_closing_frame
+        description: the closing-frame prompt attaches the still and the face reference, keeps eyes open and objects unchanged, and keeps the still's aspect ratio
+        blocking: true
+      - id: ava_take_sound_lock
+        description: the take prompt contains "No background sounds at all" and "No music" and declares every held object as unchanging
+        blocking: true
+      - id: ava_spoken_first_frame
+        description: a spoken take has one line that starts on the very first frame at full volume
+        blocking: true
+      - id: ava_qc_verdict
+        description: the QC report covers 6 keyframes by 6 items and ends in APPROVED, APPROVED WITH CUT at a timestamp, or REDO with one correction, and never approves an image it did not receive
+        blocking: true
+    fidelity:
+      status: experimental
+      threshold: 0.85
+    score_boost: 1.0
+    model_hint: sonnet
+
+  - id: content.ai_avatar_series.produce
+    description: >
+      Produces a wardrobe series for an approved AI avatar: one edit prompt per look, each editing the approved still
+      (never the previous look), changing only the clothes and keeping face, unique marks, hair, pose, setting, light and
+      framing identical, with scene changes done in a separate generation, and every look sent to the visual QC before
+      it becomes a take.
+    domains: [content, image, social_media]
+    invoke:
+      type: workflow
+      ref: workflows/avatar-series
+    examples:
+      - faça 5 looks diferentes do meu avatar mantendo o mesmo rosto
+      - create a wardrobe series for my AI influencer without changing her face
+    produces: [image-prompt, avatar-qc-report]
+    keywords:
+      - wardrobe change
+      - troca de roupa
+      - outfit series
+      - série de looks
+      - serie de looks
+      - same face different outfit
+      - mesmo rosto outra roupa
+    example_briefs:
+      - "I want my AI avatar in five different outfits but the face keeps changing"
+      - "quero o mesmo avatar com roupas diferentes para uma semana de posts"
+      - "trocar a roupa da minha influencer de IA sem mudar o rosto dela"
+    not_for:
+      - roteiro de vídeo
+      - video script
+      - provador virtual
+      - virtual try-on
+    outputs:
+      - name: series_prompts
+        type: markdown
+        format: markdown
+        description: "prompts-<avatar>-serie.md with one edit prompt per look and the generation order"
+    acceptance:
+      - id: ava_series_one_change
+        description: every series prompt changes only the clothes, starts from the approved still and repeats the no-beautify sentence
+        blocking: true
+      - id: ava_series_qc
+        description: every look is routed to the visual QC before becoming a take
+        blocking: true
+    fidelity:
+      status: experimental
+      threshold: 0.85
+    score_boost: 1.0
+    model_hint: sonnet
+
+  - id: content.ai_avatar.qc
+    description: >
+      Checks an AI avatar frame, reference sheet or video take against its identity card and face reference: extracts six
+      keyframes (0.1 s, 20%, 40%, 60%, 80%, last) with ffmpeg or from the user's screenshots, checks eyes, unique marks,
+      fingers, objects, mouth and framing in each, compares the face against the reference for beautification or drift,
+      and returns a binary verdict (APPROVED, APPROVED WITH CUT at a timestamp, or REDO with the source step and one
+      correction).
+    domains: [content, video, qa]
+    invoke:
+      type: task
+      ref: tasks/run-avatar-visual-qc
+    examples:
+      - confira se o rosto do meu avatar mudou neste vídeo
+      - QC this AI avatar take for identity drift and hand glitches
+    produces: [avatar-qc-report]
+    keywords:
+      - avatar QC
+      - QC de avatar
+      - identity drift
+      - rosto mudou
+      - deformed hands
+      - mão deformada
+      - mao deformada
+    example_briefs:
+      - "the avatar's mole switched sides in this clip, check the whole take"
+      - "confere esse vídeo do meu avatar, acho que o rosto mudou no final"
+      - "conferir se a mão do meu avatar deformou no take antes de postar"
+    not_for:
+      - edição de vídeo
+      - video editing
+      - QA de render
+    outputs:
+      - name: qc_report
+        type: markdown
+        format: markdown
+        description: "qc-<take>.md with the keyframe table, the verdict and one correction"
+    acceptance:
+      - id: ava_qc_table
+        description: the report records the 6 items for each of the 6 keyframes (1 frame for a still)
+        blocking: true
+      - id: ava_qc_binary
+        description: the verdict is APPROVED, APPROVED WITH CUT with a timestamp, or REDO with one correction, and no verdict is given on media the agent did not receive
+        blocking: true
+    fidelity:
+      status: experimental
+      threshold: 0.85
+    score_boost: 1.0
+    model_hint: sonnet

@@ -1,0 +1,107 @@
+{
+  "schema": 3,
+  "kind": "squad",
+  "slug": "avatar-director",
+  "contract_version": "1.0.0",
+  "surface_hash": "f84eb100e5cf174d",
+  "prose_hash": "e431b8d70f479f4b",
+  "entries": {
+    "agent:agents/ultrarealistic-avatar-director.md": {
+      "type": "agent",
+      "hash": "bba11c8d766c6390"
+    },
+    "capability:content.ai_avatar.create": {
+      "type": "capability",
+      "binding": "workflow:workflows/create-avatar",
+      "routing": [
+        "domain:content",
+        "domain:image",
+        "domain:social_media",
+        "produces:avatar-identity-card",
+        "produces:avatar-reference-sheet",
+        "produces:image-prompt"
+      ],
+      "hash": "92e91d54c346f3e5"
+    },
+    "capability:content.ai_avatar.qc": {
+      "type": "capability",
+      "binding": "task:tasks/run-avatar-visual-qc",
+      "routing": [
+        "domain:content",
+        "domain:qa",
+        "domain:video",
+        "produces:avatar-qc-report"
+      ],
+      "hash": "b35b8719b62c0960"
+    },
+    "capability:content.ai_avatar_series.produce": {
+      "type": "capability",
+      "binding": "workflow:workflows/avatar-series",
+      "routing": [
+        "domain:content",
+        "domain:image",
+        "domain:social_media",
+        "produces:avatar-qc-report",
+        "produces:image-prompt"
+      ],
+      "hash": "5430bff40ad3c372"
+    },
+    "capability:content.ai_avatar_take.produce": {
+      "type": "capability",
+      "binding": "workflow:workflows/produce-avatar-take",
+      "routing": [
+        "domain:content",
+        "domain:image",
+        "domain:video",
+        "produces:avatar-qc-report",
+        "produces:image-prompt",
+        "produces:video-prompt"
+      ],
+      "hash": "df6544560d98e50d"
+    },
+    "task:tasks/fill-identity-card.md": {
+      "type": "task",
+      "hash": "ea84ec8963e9cf56"
+    },
+    "task:tasks/run-avatar-visual-qc.md": {
+      "type": "task",
+      "hash": "b6d3fe73849b8453"
+    },
+    "task:tasks/write-base-face-prompt.md": {
+      "type": "task",
+      "hash": "c6751f5bc4cdced1"
+    },
+    "task:tasks/write-closing-frame-prompt.md": {
+      "type": "task",
+      "hash": "19098931c3632c1a"
+    },
+    "task:tasks/write-reference-sheet-prompt.md": {
+      "type": "task",
+      "hash": "d00602baa516d4c0"
+    },
+    "task:tasks/write-scene-still-prompt.md": {
+      "type": "task",
+      "hash": "439299796c2bbc78"
+    },
+    "task:tasks/write-video-take-prompt.md": {
+      "type": "task",
+      "hash": "1cd96efe894caba3"
+    },
+    "task:tasks/write-wardrobe-series-prompt.md": {
+      "type": "task",
+      "hash": "78b8697d09fbfcd7"
+    },
+    "workflow:workflows/avatar-series": {
+      "type": "workflow",
+      "hash": "6fc5e262453d7b8f"
+    },
+    "workflow:workflows/create-avatar": {
+      "type": "workflow",
+      "hash": "234275a2aec51cb4"
+    },
+    "workflow:workflows/produce-avatar-take": {
+      "type": "workflow",
+      "hash": "26dc4a22763ea9ff"
+    }
+  }
+}
