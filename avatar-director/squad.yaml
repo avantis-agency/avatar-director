@@ -1,13 +1,7 @@
 name: avatar-director
-version: "1.0.0"
+version: "1.0.1"
 protocol: "6.0"
-description: >
-  Avatar Director, grátis. O mind-clone Ultrarealistic Avatar Director em forma de squad: cria avatares de IA
-  ultra-realistas para qualquer nicho, que parecem gente filmando no celular. Você traz o nicho, o público e o tom;
-  ele devolve a ficha de identidade, o prompt do rosto base, o sheet de 3 painéis, o still de cena em 4 blocos,
-  o frame final para o método início+fim, o prompt do take (sem fala ou falado, com acabamento de voz), a série
-  com troca de roupa e o QC em 6 keyframes. Funciona com qualquer gerador de imagem e vídeo (Nano Banana Pro,
-  Veo 3.1, Kling, Meta Muse e outros). Instale com npx squads add avantis-agency/avatar-director/avatar-director -y
+description: "Avatar Director, grátis. Cria avatares de IA ultra-realistas para qualquer nicho, que parecem gente filmando no celular. Você traz o nicho, o público e o tom e recebe a ficha de identidade, os prompts de rosto base, sheet de 3 painéis, still de cena em 4 blocos, frame final para o método início+fim, take sem fala ou falado com acabamento de voz, série com troca de roupa e QC em 6 keyframes. Funciona com qualquer gerador de imagem e vídeo (Nano Banana Pro, Veo 3.1, Kling, Meta Muse). É o mind-clone Ultrarealistic Avatar Director em forma de squad. Instale com npx squads add avantis-agency/avatar-director/avatar-director -y"
 author: christopher.techuser
 license: MIT
 slashPrefix: ava

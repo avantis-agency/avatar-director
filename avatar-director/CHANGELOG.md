@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1 — 2026-12-19
+
+- `description` do `squad.yaml` numa linha entre aspas. A versão em bloco tinha um ": " no meio, e o parser da CLI `squads` cortava a descrição da página para "cria avatares de IA".
+
 ## 1.0.0 — 2026-12-19
 
 - Primeira versão pública e grátis no squads.sh.
