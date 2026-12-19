@@ -8,7 +8,7 @@
   "entries": {
     "agent:agents/ultrarealistic-avatar-director.md": {
       "type": "agent",
-      "hash": "bba11c8d766c6390"
+      "hash": "ca5173eb0e5339e0"
     },
     "capability:content.ai_avatar.create": {
       "type": "capability",
